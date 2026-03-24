@@ -13,7 +13,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   Map<String, Map<String, String>> contacts = {
     "+919573812294": {
-      "name": "V K",
+      "name": "Vamsi K",
       "image": "https://i.pravatar.cc/150?img=3",
     },
   };
@@ -30,18 +30,27 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _listenCalls() {
-    PhoneState.stream.listen((event) {
-      if (event.status == PhoneStateStatus.CALL_INCOMING) {
-        String number = event.number ?? "";
-        if (contacts.containsKey(number)) {
-          final contact = contacts[number]!;
+    try {
+      PhoneState.stream.listen((event) {
+        if (event.status == PhoneStateStatus.CALL_INCOMING) {
+          String number = event.number ?? "";
+          if (number.isEmpty) {
+            _showBanner("Unknown", "", "No Number");
+            return;
+          }
 
-          _showBanner(contact["name"]!, contact["image"]!, number);
-        } else {
-          _showBanner("Unknown", "", number);
+          if (contacts.containsKey(number)) {
+            final contact = contacts[number]!;
+
+            _showBanner(contact["name"]!, contact["image"]!, number);
+          } else {
+            _showBanner("Unknown", "", number);
+          }
         }
-      }
-    });
+      });
+    } catch (e) {
+      print("Error detecting call: $e");
+    }
   }
 
   void _showBanner(String name, String image, String number) {

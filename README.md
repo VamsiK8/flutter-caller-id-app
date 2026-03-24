@@ -97,6 +97,13 @@ SYSTEM_ALERT_WINDOW
   * Caller name
   * Phone number
 
+## Error Handling
+
+• Handles null or empty phone numbers  
+• Handles unknown contacts gracefully  
+• Uses try-catch for call state listening  
+• Prevents app crashes during runtime events    
+
 ---
 
 # Limitations
